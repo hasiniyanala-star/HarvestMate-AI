@@ -1,0 +1,139 @@
+import os
+
+from flask import Flask, request, jsonify, render_template
+from flask_cors import CORS
+import requests
+
+app = Flask(__name__, template_folder='.')
+CORS(app)
+
+# Prefer setting this in your terminal:
+# $env:GEMINI_API_KEY="your-api-key"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyCaNjxPUMRogdFRjc6IC5g375e30v0pELc")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_FALLBACK_MODELS = ["gemini-2.0-flash", "gemini-2.0-flash-lite"]
+
+@app.route('/')
+def home():
+    return render_template('farm.html')
+
+@app.route('/api/weather')
+def weather():
+    try:
+        latitude = request.args.get("lat", type=float)
+        longitude = request.args.get("lon", type=float)
+
+        if latitude is None or longitude is None:
+            return jsonify({"error": "Latitude and longitude are required"}), 400
+
+        response = requests.get(
+            "https://api.open-meteo.com/v1/forecast",
+            params={
+                "latitude": latitude,
+                "longitude": longitude,
+                "current": "temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,wind_speed_10m",
+                "daily": "precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min",
+                "forecast_days": 3,
+                "timezone": "auto"
+            },
+            timeout=20
+        )
+
+        if response.status_code != 200:
+            return jsonify({"error": response.text}), response.status_code
+
+        return jsonify(response.json())
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+def to_gemini_contents(messages):
+    contents = []
+
+    for message in messages:
+        role = "model" if message.get("role") == "assistant" else "user"
+        content = message.get("content", "")
+        parts = []
+
+        if isinstance(content, str):
+            parts.append({"text": content})
+        elif isinstance(content, list):
+            for item in content:
+                if item.get("type") == "text":
+                    parts.append({"text": item.get("text", "")})
+                elif item.get("type") == "image":
+                    source = item.get("source", {})
+                    parts.append({
+                        "inline_data": {
+                            "mime_type": source.get("media_type", "image/jpeg"),
+                            "data": source.get("data", "")
+                        }
+                    })
+
+        if parts:
+            contents.append({"role": role, "parts": parts})
+
+    return contents
+
+@app.route('/api/ai', methods=['POST'])
+def ai():
+    try:
+        data = request.get_json(silent=True) or {}
+        messages = data.get("messages", [])
+
+        if not GEMINI_API_KEY:
+            return jsonify({"error": "Missing GEMINI_API_KEY"}), 500
+
+        payload = {
+            "system_instruction": {
+                "parts": [{"text": data.get("system", "")}]
+            },
+            "contents": to_gemini_contents(messages),
+            "generationConfig": {
+                "maxOutputTokens": 1024
+            }
+        }
+
+        response = None
+        tried_models = []
+
+        for model in [GEMINI_MODEL, *GEMINI_FALLBACK_MODELS]:
+            if model in tried_models:
+                continue
+
+            tried_models.append(model)
+            response = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                params={"key": GEMINI_API_KEY},
+                json=payload,
+                timeout=60
+            )
+
+            if response.status_code != 404:
+                break
+
+        if response.status_code != 200:
+            return jsonify({
+                "error": response.text,
+                "tried_models": tried_models
+            }), response.status_code
+
+        result = response.json()
+        text = ""
+
+        candidates = result.get("candidates", [])
+        if candidates:
+            parts = candidates[0].get("content", {}).get("parts", [])
+            for part in parts:
+                text += part.get("text", "")
+
+        return jsonify({
+            "reply": text
+        })
+
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)

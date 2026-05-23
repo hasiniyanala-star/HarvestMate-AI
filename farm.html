@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisaanAI</title>
+
+<style>
+:root {
+  --leaf: #246b35;
+  --leaf-dark: #174823;
+  --field: #f3fbef;
+  --soil: #795548;
+  --sun: #f2b705;
+  --ink: #1f2a24;
+  --muted: #66736b;
+  --line: #d9e4d6;
+  --warn: #fff5d6;
+  --warn-line: #e4b84f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--field);
+  color: var(--ink);
+}
+
+.app {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 14px;
+}
+
+header {
+  padding: 12px 2px 16px;
+}
+
+h1 {
+  color: var(--leaf-dark);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.tagline {
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.notice {
+  background: var(--warn);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px rgba(31, 42, 36, 0.08);
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+textarea,
+select,
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #c7d4c3;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: none;
+  background: var(--leaf);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: var(--leaf-dark);
+}
+
+button:disabled {
+  background: #91ad98;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #fff;
+  color: var(--leaf-dark);
+  border: 1px solid var(--leaf);
+}
+
+.secondary:hover {
+  background: #edf7ea;
+}
+
+.grid {
+  display: grid;
+  gap: 10px;
+}
+
+.weather {
+  background: #f7fbff;
+  border: 1px solid #cfe0ee;
+  border-radius: 8px;
+  color: #263947;
+  display: none;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.weather strong {
+  color: #17364d;
+}
+
+#preview {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+  display: none;
+  border: 1px solid var(--line);
+}
+
+#output {
+  margin-top: 14px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  min-height: 72px;
+}
+
+.loading {
+  text-align: center;
+  padding: 18px;
+}
+
+@media (min-width: 680px) {
+  .app {
+    padding: 24px;
+  }
+
+  .grid.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>KisaanAI</h1>
+    <p class="tagline">Crop, pest, soil and weather guidance in simple language.</p>
+  </header>
+
+  <section class="notice">
+    This app gives advisory support, not a final diagnosis. Call a local agriculture officer, KVK expert, pesticide dealer, or doctor/veterinarian for severe crop loss, unknown chemical exposure, livestock illness, or safety risk.
+  </section>
+
+  <section class="card">
+    <h2>Farm Advisory</h2>
+
+    <div class="grid two">
+      <div>
+        <label for="mode">What do you need?</label>
+        <select id="mode">
+          <option value="crop disease detection">Crop disease detection</option>
+          <option value="pest identification">Pest identification</option>
+          <option value="soil advisory">Soil advisory</option>
+          <option value="weather-based farming guidance">Weather-based farming guidance</option>
+          <option value="pollution monitoring">Pollution monitoring</option>
+          <option value="waste management">Waste management</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="language">Answer language</label>
+        <select id="language">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Telugu">Telugu</option>
+          <option value="Simple local Indian English">Simple local English</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div>
+        <label for="crop">Crop</label>
+        <select id="crop">
+          <option value="Rice">Rice</option>
+          <option value="Cotton">Cotton</option>
+          <option value="Tomato">Tomato</option>
+          <option value="Wheat">Wheat</option>
+          <option value="Chilli">Chilli</option>
+          <option value="Maize">Maize</option>
+          <option value="Groundnut">Groundnut</option>
+          <option value="Other crop">Other crop</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="stage">Crop stage</label>
+        <select id="stage">
+          <option value="Not sure">Not sure</option>
+          <option value="Seedling">Seedling</option>
+          <option value="Vegetative growth">Vegetative growth</option>
+          <option value="Flowering">Flowering</option>
+          <option value="Fruiting or grain filling">Fruiting or grain filling</option>
+          <option value="Harvest stage">Harvest stage</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="imageInput">Photo, if available</label>
+    <input type="file" id="imageInput" accept="image/*">
+    <img id="preview" alt="Selected crop preview">
+
+    <label for="problem">Describe the problem</label>
+    <textarea id="problem" placeholder="Example: yellow leaves, white insects below leaves, spots after rain, low yield, bad smell from waste pit"></textarea>
+
+    <button id="locationButton" class="secondary" onclick="useLocation()">Use my location for weather</button>
+    <div id="weatherBox" class="weather"></div>
+
+    <button id="analyzeButton" onclick="getAdvisory()">Get Recommendation</button>
+  </section>
+
+  <section class="card">
+    <h2>Advisory Chat</h2>
+    <label for="question">Ask a follow-up question</label>
+    <textarea id="question" placeholder="Example: Can I spray tomorrow morning? What organic option can I use?"></textarea>
+    <button id="askButton" onclick="askAI()">Ask</button>
+  </section>
+
+  <section id="output" aria-live="polite">Your recommendation will appear here.</section>
+</main>
+
+<script>
+let imageBase64 = null;
+let imageMimeType = 'image/jpeg';
+let weatherContext = '';
+
+const imageInput = document.getElementById('imageInput');
+const preview = document.getElementById('preview');
+const output = document.getElementById('output');
+const weatherBox = document.getElementById('weatherBox');
+
+imageInput.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+
+  if (!file) return;
+
+  imageMimeType = file.type || 'image/jpeg';
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    imageBase64 = event.target.result.split(',')[1];
+    preview.src = event.target.result;
+    preview.style.display = 'block';
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function baseSystemPrompt(language) {
+  return `You are KisaanAI, a careful farming assistant for Indian farmers.
+Use ${language}. Use simple words and short sections.
+Always include:
+1. Recommendation
+2. Reasoning
+3. Confidence: High, Medium, or Low
+4. Limitations: what you cannot confirm from the given details
+5. Weather or location-aware guidance if weather is provided
+6. When expert advice is required
+Do not claim certainty from an image. Avoid unsafe chemical dose advice unless the farmer checks the local label and an expert.`;
+}
+
+async function callAI(messages, system) {
+  const response = await fetch('/api/ai', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      messages,
+      system
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.error) {
+    throw new Error(data.error || `HTTP ${response.status}`);
+  }
+
+  return data.reply || 'No answer returned.';
+}
+
+function setLoading(button, loading) {
+  button.disabled = loading;
+}
+
+function weatherSummary(weather) {
+  const current = weather.current || {};
+  const daily = weather.daily || {};
+  const rainChance = daily.precipitation_probability_max ? daily.precipitation_probability_max[0] : 'NA';
+  const rainTotal = daily.precipitation_sum ? daily.precipitation_sum[0] : 'NA';
+  const maxTemp = daily.temperature_2m_max ? daily.temperature_2m_max[0] : 'NA';
+  const minTemp = daily.temperature_2m_min ? daily.temperature_2m_min[0] : 'NA';
+
+  return `Current weather: ${current.temperature_2m ?? 'NA'} C, humidity ${current.relative_humidity_2m ?? 'NA'}%, rain ${current.rain ?? current.precipitation ?? 'NA'} mm, wind ${current.wind_speed_10m ?? 'NA'} km/h. Today: max ${maxTemp} C, min ${minTemp} C, rain chance ${rainChance}%, rain total ${rainTotal} mm.`;
+}
+
+async function useLocation() {
+  const button = document.getElementById('locationButton');
+
+  if (!navigator.geolocation) {
+    weatherBox.style.display = 'block';
+    weatherBox.textContent = 'Location is not supported on this browser.';
+    return;
+  }
+
+  setLoading(button, true);
+  weatherBox.style.display = 'block';
+  weatherBox.textContent = 'Getting location and weather...';
+
+  navigator.geolocation.getCurrentPosition(async function(position) {
+    try {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const response = await fetch(`/api/weather?lat=${lat}&lon=${lon}`);
+      const data = await response.json();
+
+      if (!response.ok || data.error) {
+        throw new Error(data.error || 'Weather request failed');
+      }
+
+      weatherContext = weatherSummary(data);
+      weatherBox.innerHTML = `<strong>Weather added.</strong><br>${weatherContext}`;
+    } catch (error) {
+      weatherContext = '';
+      weatherBox.textContent = `Weather unavailable: ${error.message}`;
+    } finally {
+      setLoading(button, false);
+    }
+  }, function() {
+    weatherContext = '';
+    weatherBox.textContent = 'Location permission was not allowed. You can still get advice without weather.';
+    setLoading(button, false);
+  });
+}
+
+function buildFarmText(extraQuestion) {
+  const mode = document.getElementById('mode').value;
+  const crop = document.getElementById('crop').value;
+  const stage = document.getElementById('stage').value;
+  const problem = document.getElementById('problem').value.trim();
+
+  return `Task: ${mode}.
+Crop: ${crop}.
+Crop stage: ${stage}.
+Farmer description: ${problem || 'No written description provided.'}
+Weather/location context: ${weatherContext || 'Not provided.'}
+Question: ${extraQuestion || 'Give a practical recommendation.'}`;
+}
+
+async function getAdvisory() {
+  const language = document.getElementById('language').value;
+  const button = document.getElementById('analyzeButton');
+
+  output.innerHTML = '<div class="loading">Preparing recommendation...</div>';
+  setLoading(button, true);
+
+  const content = [{
+    type: 'text',
+    text: buildFarmText('')
+  }];
+
+  if (imageBase64) {
+    content.unshift({
+      type: 'image',
+      source: {
+        type: 'base64',
+        media_type: imageMimeType,
+        data: imageBase64
+      }
+    });
+  }
+
+  const messages = [{
+    role: 'user',
+    content
+  }];
+
+  try {
+    const result = await callAI(messages, baseSystemPrompt(language));
+    output.textContent = result;
+  } catch (error) {
+    output.textContent = `Error: ${error.message}`;
+  } finally {
+    setLoading(button, false);
+  }
+}
+
+async function askAI() {
+  const language = document.getElementById('language').value;
+  const question = document.getElementById('question').value.trim();
+  const button = document.getElementById('askButton');
+
+  if (!question) {
+    output.textContent = 'Please enter a question.';
+    return;
+  }
+
+  output.innerHTML = '<div class="loading">Thinking...</div>';
+  setLoading(button, true);
+
+  const messages = [{
+    role: 'user',
+    content: buildFarmText(question)
+  }];
+
+  try {
+    const result = await callAI(messages, baseSystemPrompt(language));
+    output.textContent = result;
+  } catch (error) {
+    output.textContent = `Error: ${error.message}`;
+  } finally {
+    setLoading(button, false);
+  }
+}
+</script>
+</body>
+</html>

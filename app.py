@@ -4,12 +4,30 @@ from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 import requests
 
-app = Flask(__name__, template_folder='.')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(__name__, template_folder=BASE_DIR)
 CORS(app)
 
-# Prefer setting this in your terminal:
-# $env:GEMINI_API_KEY="your-api-key"
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyCaNjxPUMRogdFRjc6IC5g375e30v0pELc")
+def load_local_env():
+    env_path = os.path.join(BASE_DIR, ".env")
+
+    if not os.path.exists(env_path):
+        return
+
+    with open(env_path, encoding="utf-8") as env_file:
+        for line in env_file:
+            line = line.strip()
+
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+load_local_env()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 GEMINI_FALLBACK_MODELS = ["gemini-2.0-flash", "gemini-2.0-flash-lite"]
 

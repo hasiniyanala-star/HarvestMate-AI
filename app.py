@@ -43,7 +43,21 @@ def gemini_error_message(response):
     if "api key expired" in message.lower():
         return "The Gemini API key has expired. Create a new key in Google AI Studio, update GEMINI_API_KEY in .env, and restart this app."
 
+    if response.status_code == 429 or "quota" in message.lower():
+        return "Gemini quota is temporarily exceeded. Please wait a minute and try again, or switch to another Gemini model/API key with available quota."
+
     return message or response.text
+
+def should_try_next_model(response):
+    if response.status_code == 404:
+        return True
+
+    try:
+        message = response.json().get("error", {}).get("message", "").lower()
+    except ValueError:
+        message = response.text.lower()
+
+    return response.status_code == 429 or "quota" in message
 
 @app.route('/')
 def home():
@@ -141,7 +155,7 @@ def ai():
                 timeout=60
             )
 
-            if response.status_code != 404:
+            if response.status_code == 200 or not should_try_next_model(response):
                 break
 
         if response.status_code != 200:

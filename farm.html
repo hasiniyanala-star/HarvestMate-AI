@@ -853,6 +853,29 @@ Use 1 to 3 short bullet points under each section. Finish the final section comp
 Do not claim certainty from an image. Avoid unsafe chemical dose advice unless the farmer checks the local label and an expert.`;
 }
 
+async function readApiResponse(response) {
+  const text = await response.text();
+  let data = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    const message = text.trim() || `HTTP ${response.status}`;
+
+    if (response.status === 404) {
+      throw new Error(`API endpoint not found. Make sure the Flask app is running and this page is opened from http://127.0.0.1:5000/. Server said: ${message}`);
+    }
+
+    throw new Error(message);
+  }
+
+  if (!response.ok || data.error) {
+    throw new Error(data.error || `HTTP ${response.status}`);
+  }
+
+  return data;
+}
+
 async function callAI(messages, system) {
   const response = await fetch(`${API_BASE}/api/ai`, {
     method: 'POST',
@@ -865,11 +888,7 @@ async function callAI(messages, system) {
     })
   });
 
-  const data = await response.json();
-
-  if (!response.ok || data.error) {
-    throw new Error(data.error || `HTTP ${response.status}`);
-  }
+  const data = await readApiResponse(response);
 
   return data.reply || 'No answer returned.';
 }
@@ -911,11 +930,7 @@ async function useLocation() {
       const lat = position.coords.latitude;
       const lon = position.coords.longitude;
       const response = await fetch(`${API_BASE}/api/weather?lat=${lat}&lon=${lon}`);
-      const data = await response.json();
-
-      if (!response.ok || data.error) {
-        throw new Error(data.error || 'Weather request failed');
-      }
+      const data = await readApiResponse(response);
 
       weatherContext = weatherSummary(data);
       weatherBox.innerHTML = `<strong>Weather added.</strong><br>${weatherContext}`;

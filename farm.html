@@ -3,79 +3,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KisaanAI</title>
+<title>HarvestMate AI</title>
 
 <style>
 :root {
-  --leaf: #246b35;
-  --leaf-dark: #174823;
-  --field: #f3fbef;
-  --soil: #795548;
-  --sun: #f2b705;
-  --ink: #1f2a24;
-  --muted: #66736b;
-  --line: #d9e4d6;
-  --warn: #fff5d6;
-  --warn-line: #e4b84f;
+  --leaf: #216e3a;
+  --leaf-dark: #123f23;
+  --mint: #e9f6df;
+  --sky: #e8f4ff;
+  --wheat: #f5cf6b;
+  --soil: #8a5539;
+  --tomato: #c94b42;
+  --ink: #17231d;
+  --muted: #63726a;
+  --line: #d8e2d5;
+  --panel: #ffffff;
+  --soft: #f7faf4;
+  --warn: #fff6da;
+  --warn-line: #dfb34d;
+  --shadow: 0 18px 42px rgba(24, 43, 30, 0.14);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
 body {
   min-height: 100vh;
-  background: var(--field);
+  background:
+    linear-gradient(135deg, rgba(233, 246, 223, 0.95), rgba(232, 244, 255, 0.85)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80") center/cover fixed;
   color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 .app {
-  width: min(100%, 760px);
+  width: min(1180px, 100%);
   margin: 0 auto;
-  padding: 14px;
+  padding: 18px;
 }
 
-header {
-  padding: 12px 2px 16px;
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0 18px;
 }
 
-h1 {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  background: var(--leaf-dark);
+  box-shadow: 0 12px 26px rgba(33, 110, 58, 0.28);
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.brand h1 {
   color: var(--leaf-dark);
-  font-size: 30px;
-  line-height: 1.1;
+  font-size: 28px;
+  line-height: 1.05;
 }
 
 .tagline {
   color: var(--muted);
-  margin-top: 6px;
-  font-size: 15px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.status-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(33, 110, 58, 0.22);
+  border-radius: 999px;
+  color: var(--leaf-dark);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 13px;
+  white-space: nowrap;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.hero-copy {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 28px;
+  background:
+    linear-gradient(180deg, rgba(9, 39, 23, 0.08), rgba(9, 39, 23, 0.8)),
+    url("https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1200&q=80") center/cover;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.hero-copy h2 {
+  width: min(680px, 100%);
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.hero-copy p {
+  width: min(560px, 100%);
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.bot-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 250, 239, 0.96)),
+    #fff;
+  box-shadow: var(--shadow);
+}
+
+.bot-photo {
+  min-height: 180px;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(8, 42, 24, 0.08), rgba(8, 42, 24, 0.66)),
+    url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=900&q=80") center/cover;
+}
+
+.bot-photo-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--leaf-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.bot-photo-badge::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #22a050;
+  box-shadow: 0 0 0 4px rgba(34, 160, 80, 0.16);
+}
+
+.bot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+
+.bot-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.bot-avatar {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid var(--wheat);
+  box-shadow: 0 8px 22px rgba(23, 35, 29, 0.18);
+}
+
+.bot-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bot-head h2 {
+  font-size: 21px;
+  color: var(--leaf-dark);
+}
+
+.bot-head p {
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.bot-message {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(33, 110, 58, 0.18);
+  border-left: 4px solid var(--leaf);
+  border-radius: 8px;
+  padding: 14px 14px 14px 16px;
+  color: #26362d;
+  line-height: 1.5;
+  font-size: 14px;
+  box-shadow: 0 8px 18px rgba(23, 35, 29, 0.07);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 8px;
+}
+
+.photo-tile {
+  min-height: 104px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-tile:first-child {
+  grid-row: span 2;
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.quick-chip {
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 11px;
+  background: #fff;
+  border: 1px solid rgba(33, 110, 58, 0.2);
+  color: var(--leaf-dark);
+  font-size: 13px;
+  text-align: left;
+  box-shadow: 0 5px 14px rgba(23, 35, 29, 0.06);
+}
+
+.quick-chip:hover {
+  background: var(--mint);
 }
 
 .notice {
   background: var(--warn);
   border: 1px solid var(--warn-line);
   border-radius: 8px;
-  padding: 12px;
+  padding: 12px 14px;
   margin-bottom: 14px;
   line-height: 1.45;
   font-size: 14px;
 }
 
-.card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 14px;
-  box-shadow: 0 3px 12px rgba(31, 42, 36, 0.08);
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  gap: 16px;
+  align-items: start;
 }
 
-h2 {
-  font-size: 18px;
+.card,
+#output {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(31, 42, 36, 0.08);
+}
+
+.card {
+  overflow: hidden;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.feature-card {
+  padding: 0;
+  background: #fff;
+}
+
+.card-banner {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  background:
+    linear-gradient(135deg, rgba(33, 110, 58, 0.1), rgba(245, 207, 107, 0.22)),
+    #f8fbf3;
+  border-bottom: 1px solid rgba(33, 110, 58, 0.14);
+}
+
+.card-banner.chat-banner {
+  background:
+    linear-gradient(135deg, rgba(232, 244, 255, 0.9), rgba(233, 246, 223, 0.92)),
+    #f7fbff;
+}
+
+.card-media {
+  height: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: 0 8px 18px rgba(23, 35, 29, 0.12);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.card-title {
+  min-width: 0;
+}
+
+.card-title h2 {
+  margin-bottom: 6px;
+}
+
+.card-title p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.card-body {
+  padding: 18px;
+}
+
+.card h2,
+#output h2 {
+  color: var(--leaf-dark);
+  font-size: 19px;
   margin-bottom: 12px;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(33, 110, 58, 0.1);
+  color: var(--leaf-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.chat-banner .section-kicker {
+  background: rgba(23, 54, 77, 0.1);
+  color: #17364d;
+}
+
+.form-block {
+  padding: 12px;
+  border: 1px solid rgba(33, 110, 58, 0.13);
+  border-radius: 8px;
+  background: #fbfdf8;
+}
+
+.chat-card textarea {
+  min-height: 118px;
+}
+
+.chat-card .card-body {
+  background:
+    linear-gradient(180deg, rgba(247, 251, 255, 0.72), rgba(255, 255, 255, 0.96));
 }
 
 label {
@@ -95,11 +439,13 @@ input {
   border-radius: 8px;
   font-size: 16px;
   background: #fff;
+  color: var(--ink);
 }
 
 textarea {
-  min-height: 92px;
+  min-height: 94px;
   resize: vertical;
+  line-height: 1.45;
 }
 
 button {
@@ -114,15 +460,18 @@ button {
   border-radius: 8px;
   cursor: pointer;
   margin-top: 12px;
+  transition: transform 0.18s ease, background 0.18s ease, border 0.18s ease;
 }
 
 button:hover {
   background: var(--leaf-dark);
+  transform: translateY(-1px);
 }
 
 button:disabled {
   background: #91ad98;
   cursor: not-allowed;
+  transform: none;
 }
 
 .secondary {
@@ -156,8 +505,15 @@ button:disabled {
   color: #17364d;
 }
 
+.preview-wrap {
+  display: grid;
+  gap: 10px;
+}
+
 #preview {
   width: 100%;
+  max-height: 280px;
+  object-fit: cover;
   margin-top: 10px;
   border-radius: 8px;
   display: none;
@@ -165,14 +521,14 @@ button:disabled {
 }
 
 #output {
-  margin-top: 14px;
-  padding: 16px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  min-height: 220px;
+  padding: 18px;
   line-height: 1.6;
   white-space: pre-wrap;
-  min-height: 72px;
+}
+
+.output-placeholder {
+  color: var(--muted);
 }
 
 .loading {
@@ -180,110 +536,278 @@ button:disabled {
   padding: 18px;
 }
 
+.side-note {
+  background: var(--mint);
+  border: 1px solid #c7ddb8;
+  border-radius: 8px;
+  color: #26422e;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 12px;
+  padding: 12px;
+}
+
 @media (min-width: 680px) {
   .app {
-    padding: 24px;
+    padding: 26px;
   }
 
   .grid.two {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+@media (max-width: 900px) {
+  .hero,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 12px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .brand h1 {
+    font-size: 24px;
+  }
+
+  .brand-mark {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  .hero-copy {
+    min-height: 360px;
+    padding: 20px;
+  }
+
+  .card-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .card-media {
+    height: 150px;
+  }
+
+  .photo-grid,
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-tile:first-child {
+    grid-row: auto;
+  }
+}
 </style>
 </head>
 <body>
 <main class="app">
-  <header>
-    <h1>KisaanAI</h1>
-    <p class="tagline">Crop, pest, soil and weather guidance in simple language.</p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=180&q=80" alt="">
+      </div>
+      <div>
+        <h1>HarvestMate AI</h1>
+        <p class="tagline">Farmer-first crop, pest, soil and weather guidance.</p>
+      </div>
+    </div>
+    <div class="status-pill">Farmer Bot online</div>
   </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h2>Clear farm advice from photo, weather and field notes.</h2>
+      <p>Upload a crop picture, describe what you see, add weather, and get practical next steps in the language you choose.</p>
+    </div>
+
+    <aside class="bot-panel" aria-label="Farmer Bot">
+      <div class="bot-photo">
+        <div class="bot-photo-badge">Farmer Bot ready for field checks</div>
+      </div>
+
+      <div class="bot-body">
+        <div class="bot-head">
+          <div class="bot-avatar">
+            <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=300&q=80" alt="Farmer holding crops">
+          </div>
+          <div>
+            <h2>Meet Farmer Bot</h2>
+            <p>Photo-aware help for crop symptoms, pests, soil care and spray timing.</p>
+          </div>
+        </div>
+
+        <div class="bot-message">
+          Add a close photo and describe what changed in the field. I will reply with simple steps, confidence level and when to call an expert.
+        </div>
+
+        <div class="photo-grid" aria-label="Farm pictures">
+          <div class="photo-tile">
+            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=700&q=80" alt="Farmer checking green crops">
+          </div>
+          <div class="photo-tile">
+            <img src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=500&q=80" alt="Healthy crop field">
+          </div>
+          <div class="photo-tile">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=500&q=80" alt="Fresh vegetables from farm">
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="quick-chip" onclick="fillQuickQuestion('What should I do if leaves turn yellow after rain?')">Yellow leaves</button>
+          <button type="button" class="quick-chip" onclick="fillQuickQuestion('Which organic pest control can I try first?')">Organic pest help</button>
+          <button type="button" class="quick-chip" onclick="fillQuickQuestion('Can I spray tomorrow morning based on the weather?')">Spray timing</button>
+          <button type="button" class="quick-chip" onclick="fillQuickQuestion('How can I improve soil health for this crop?')">Soil health</button>
+        </div>
+      </div>
+    </aside>
+  </section>
 
   <section class="notice">
     This app gives advisory support, not a final diagnosis. Call a local agriculture officer, KVK expert, pesticide dealer, or doctor/veterinarian for severe crop loss, unknown chemical exposure, livestock illness, or safety risk.
   </section>
 
-  <section class="card">
-    <h2>Farm Advisory</h2>
+  <section class="workspace">
+    <div>
+      <section class="card feature-card advisory-card">
+        <div class="card-banner">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=500&q=80" alt="Farmer field advisory">
+          </div>
+          <div class="card-title">
+            <div class="section-kicker">Field Check</div>
+            <h2>Farm Advisory</h2>
+            <p>Share the crop, stage, symptoms and photo so Farmer Bot can prepare practical guidance.</p>
+          </div>
+        </div>
 
-    <div class="grid two">
-      <div>
-        <label for="mode">What do you need?</label>
-        <select id="mode">
-          <option value="crop disease detection">Crop disease detection</option>
-          <option value="pest identification">Pest identification</option>
-          <option value="soil advisory">Soil advisory</option>
-          <option value="weather-based farming guidance">Weather-based farming guidance</option>
-          <option value="pollution monitoring">Pollution monitoring</option>
-          <option value="waste management">Waste management</option>
-        </select>
-      </div>
+        <div class="card-body">
+          <div class="form-block">
+            <div class="grid two">
+              <div>
+                <label for="mode">What do you need?</label>
+                <select id="mode">
+                  <option value="crop disease detection">Crop disease detection</option>
+                  <option value="pest identification">Pest identification</option>
+                  <option value="soil advisory">Soil advisory</option>
+                  <option value="weather-based farming guidance">Weather-based farming guidance</option>
+                  <option value="pollution monitoring">Pollution monitoring</option>
+                  <option value="waste management">Waste management</option>
+                </select>
+              </div>
 
-      <div>
-        <label for="language">Answer language</label>
-        <select id="language">
-          <option value="English">English</option>
-          <option value="Hindi">Hindi</option>
-          <option value="Telugu">Telugu</option>
-          <option value="Simple local Indian English">Simple local English</option>
-        </select>
-      </div>
+              <div>
+                <label for="language">Answer language</label>
+                <select id="language">
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Simple local Indian English">Simple local English</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <div class="grid two">
+              <div>
+                <label for="crop">Crop</label>
+                <select id="crop">
+                  <option value="Rice">Rice</option>
+                  <option value="Cotton">Cotton</option>
+                  <option value="Tomato">Tomato</option>
+                  <option value="Wheat">Wheat</option>
+                  <option value="Chilli">Chilli</option>
+                  <option value="Maize">Maize</option>
+                  <option value="Groundnut">Groundnut</option>
+                  <option value="Other crop">Other crop</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="stage">Crop stage</label>
+                <select id="stage">
+                  <option value="Not sure">Not sure</option>
+                  <option value="Seedling">Seedling</option>
+                  <option value="Vegetative growth">Vegetative growth</option>
+                  <option value="Flowering">Flowering</option>
+                  <option value="Fruiting or grain filling">Fruiting or grain filling</option>
+                  <option value="Harvest stage">Harvest stage</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <div class="preview-wrap">
+              <label for="imageInput">Photo, if available</label>
+              <input type="file" id="imageInput" accept="image/*">
+              <img id="preview" alt="Selected crop preview">
+            </div>
+
+            <label for="problem">Describe the problem</label>
+            <textarea id="problem" placeholder="Example: yellow leaves, white insects below leaves, spots after rain, low yield, bad smell from waste pit"></textarea>
+          </div>
+
+          <button id="locationButton" class="secondary" onclick="useLocation()">Use my location for weather</button>
+          <div id="weatherBox" class="weather"></div>
+
+          <button id="analyzeButton" onclick="getAdvisory()">Get Recommendation</button>
+        </div>
+      </section>
+
+      <section class="card feature-card chat-card">
+        <div class="card-banner chat-banner">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1569880153113-76e33fc52d5f?auto=format&fit=crop&w=500&q=80" alt="Farmer Bot chat">
+          </div>
+          <div class="card-title">
+            <div class="section-kicker">Farmer Bot Chat</div>
+            <h2>Ask a Follow-up</h2>
+            <p>Continue the conversation after the first recommendation or use a quick question above.</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="form-block">
+            <label for="question">Question</label>
+            <textarea id="question" placeholder="Example: Can I spray tomorrow morning? What organic option can I use?"></textarea>
+          </div>
+          <button id="askButton" onclick="askAI()">Ask Farmer Bot</button>
+        </div>
+      </section>
     </div>
 
-    <div class="grid two">
-      <div>
-        <label for="crop">Crop</label>
-        <select id="crop">
-          <option value="Rice">Rice</option>
-          <option value="Cotton">Cotton</option>
-          <option value="Tomato">Tomato</option>
-          <option value="Wheat">Wheat</option>
-          <option value="Chilli">Chilli</option>
-          <option value="Maize">Maize</option>
-          <option value="Groundnut">Groundnut</option>
-          <option value="Other crop">Other crop</option>
-        </select>
+    <aside>
+      <section id="output" aria-live="polite">
+        <h2>Recommendation</h2>
+        <span class="output-placeholder">Your Farmer Bot recommendation will appear here.</span>
+      </section>
+
+      <div class="side-note">
+        For the best result, upload a sharp close-up photo, mention crop age, field location, recent rain or spraying, and how many plants are affected.
       </div>
-
-      <div>
-        <label for="stage">Crop stage</label>
-        <select id="stage">
-          <option value="Not sure">Not sure</option>
-          <option value="Seedling">Seedling</option>
-          <option value="Vegetative growth">Vegetative growth</option>
-          <option value="Flowering">Flowering</option>
-          <option value="Fruiting or grain filling">Fruiting or grain filling</option>
-          <option value="Harvest stage">Harvest stage</option>
-        </select>
-      </div>
-    </div>
-
-    <label for="imageInput">Photo, if available</label>
-    <input type="file" id="imageInput" accept="image/*">
-    <img id="preview" alt="Selected crop preview">
-
-    <label for="problem">Describe the problem</label>
-    <textarea id="problem" placeholder="Example: yellow leaves, white insects below leaves, spots after rain, low yield, bad smell from waste pit"></textarea>
-
-    <button id="locationButton" class="secondary" onclick="useLocation()">Use my location for weather</button>
-    <div id="weatherBox" class="weather"></div>
-
-    <button id="analyzeButton" onclick="getAdvisory()">Get Recommendation</button>
+    </aside>
   </section>
-
-  <section class="card">
-    <h2>Advisory Chat</h2>
-    <label for="question">Ask a follow-up question</label>
-    <textarea id="question" placeholder="Example: Can I spray tomorrow morning? What organic option can I use?"></textarea>
-    <button id="askButton" onclick="askAI()">Ask</button>
-  </section>
-
-  <section id="output" aria-live="polite">Your recommendation will appear here.</section>
 </main>
 
 <script>
 let imageBase64 = null;
 let imageMimeType = 'image/jpeg';
 let weatherContext = '';
+const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:5000' : '';
 
 const imageInput = document.getElementById('imageInput');
 const preview = document.getElementById('preview');
@@ -308,8 +832,16 @@ imageInput.addEventListener('change', function(e) {
 });
 
 function baseSystemPrompt(language) {
-  return `You are KisaanAI, a careful farming assistant for Indian farmers.
-Use ${language}. Use simple words and short sections.
+  const languageRules = {
+    English: 'Write the full answer in English.',
+    Hindi: 'Write the full answer in Hindi using Devanagari script. Do not answer in English except for unavoidable crop or chemical names.',
+    Telugu: 'Write the full answer in Telugu script. Do not answer in English except for unavoidable crop or chemical names.',
+    'Simple local Indian English': 'Write the full answer in simple Indian English with short, farmer-friendly sentences.'
+  };
+
+  return `You are HarvestMate AI Farmer Bot, a careful farming assistant for Indian farmers.
+${languageRules[language] || `Write the full answer in ${language}.`}
+Use simple words and short sections. Keep the answer complete but concise.
 Always include:
 1. Recommendation
 2. Reasoning
@@ -317,11 +849,12 @@ Always include:
 4. Limitations: what you cannot confirm from the given details
 5. Weather or location-aware guidance if weather is provided
 6. When expert advice is required
+Use 1 to 3 short bullet points under each section. Finish the final section completely.
 Do not claim certainty from an image. Avoid unsafe chemical dose advice unless the farmer checks the local label and an expert.`;
 }
 
 async function callAI(messages, system) {
-  const response = await fetch('/api/ai', {
+  const response = await fetch(`${API_BASE}/api/ai`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
@@ -343,6 +876,10 @@ async function callAI(messages, system) {
 
 function setLoading(button, loading) {
   button.disabled = loading;
+}
+
+function setOutput(content) {
+  output.textContent = content;
 }
 
 function weatherSummary(weather) {
@@ -373,7 +910,7 @@ async function useLocation() {
     try {
       const lat = position.coords.latitude;
       const lon = position.coords.longitude;
-      const response = await fetch(`/api/weather?lat=${lat}&lon=${lon}`);
+      const response = await fetch(`${API_BASE}/api/weather?lat=${lat}&lon=${lon}`);
       const data = await response.json();
 
       if (!response.ok || data.error) {
@@ -395,18 +932,25 @@ async function useLocation() {
   });
 }
 
-function buildFarmText(extraQuestion) {
+function buildFarmText(extraQuestion, language) {
   const mode = document.getElementById('mode').value;
   const crop = document.getElementById('crop').value;
   const stage = document.getElementById('stage').value;
   const problem = document.getElementById('problem').value.trim();
 
-  return `Task: ${mode}.
+  return `Answer language: ${language}. Translate the complete answer into this language.
+Task: ${mode}.
 Crop: ${crop}.
 Crop stage: ${stage}.
 Farmer description: ${problem || 'No written description provided.'}
 Weather/location context: ${weatherContext || 'Not provided.'}
 Question: ${extraQuestion || 'Give a practical recommendation.'}`;
+}
+
+function fillQuickQuestion(text) {
+  const question = document.getElementById('question');
+  question.value = text;
+  question.focus();
 }
 
 async function getAdvisory() {
@@ -418,7 +962,7 @@ async function getAdvisory() {
 
   const content = [{
     type: 'text',
-    text: buildFarmText('')
+    text: buildFarmText('', language)
   }];
 
   if (imageBase64) {
@@ -439,9 +983,9 @@ async function getAdvisory() {
 
   try {
     const result = await callAI(messages, baseSystemPrompt(language));
-    output.textContent = result;
+    setOutput(result);
   } catch (error) {
-    output.textContent = `Error: ${error.message}`;
+    setOutput(`Error: ${error.message}`);
   } finally {
     setLoading(button, false);
   }
@@ -453,7 +997,7 @@ async function askAI() {
   const button = document.getElementById('askButton');
 
   if (!question) {
-    output.textContent = 'Please enter a question.';
+    setOutput('Please enter a question.');
     return;
   }
 
@@ -462,14 +1006,14 @@ async function askAI() {
 
   const messages = [{
     role: 'user',
-    content: buildFarmText(question)
+    content: buildFarmText(question, language)
   }];
 
   try {
     const result = await callAI(messages, baseSystemPrompt(language));
-    output.textContent = result;
+    setOutput(result);
   } catch (error) {
-    output.textContent = `Error: ${error.message}`;
+    setOutput(`Error: ${error.message}`);
   } finally {
     setLoading(button, false);
   }

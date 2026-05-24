@@ -23,13 +23,27 @@ def load_local_env():
                 continue
 
             key, value = line.split("=", 1)
-            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+            os.environ[key.strip()] = value.strip().strip('"').strip("'")
 
 load_local_env()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 GEMINI_FALLBACK_MODELS = ["gemini-2.0-flash", "gemini-2.0-flash-lite"]
+
+def gemini_error_message(response):
+    try:
+        message = response.json().get("error", {}).get("message", "")
+    except ValueError:
+        message = response.text
+
+    if response.status_code == 403 and "leaked" in message.lower():
+        return "The Gemini API key has been blocked because it was reported as leaked. Revoke it in Google AI Studio, create a new key, update GEMINI_API_KEY in .env, and restart this app."
+
+    if "api key expired" in message.lower():
+        return "The Gemini API key has expired. Create a new key in Google AI Studio, update GEMINI_API_KEY in .env, and restart this app."
+
+    return message or response.text
 
 @app.route('/')
 def home():
@@ -108,7 +122,7 @@ def ai():
             },
             "contents": to_gemini_contents(messages),
             "generationConfig": {
-                "maxOutputTokens": 1024
+                "maxOutputTokens": 3072
             }
         }
 
@@ -132,7 +146,7 @@ def ai():
 
         if response.status_code != 200:
             return jsonify({
-                "error": response.text,
+                "error": gemini_error_message(response),
                 "tried_models": tried_models
             }), response.status_code
 

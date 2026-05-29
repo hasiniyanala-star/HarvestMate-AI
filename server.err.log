@@ -1,0 +1,66 @@
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.82:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 998-368-867
+127.0.0.1 - - [29/May/2026 12:22:51] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:23:19] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:23:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:23:22] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:24:02] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:24:03] "GET /favicon.ico HTTP/1.1" 404 -
+192.168.29.82 - - [29/May/2026 12:24:52] "POST /api/ai HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:27:45] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:33:59] "POST /api/ai HTTP/1.1" 503 -
+ * Detected change in 'C:\\Users\\Hasini Reddy\\OneDrive\\Desktop\\kissan\\app.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 998-368-867
+127.0.0.1 - - [29/May/2026 12:34:47] "POST /api/ai HTTP/1.1" 429 -
+127.0.0.1 - - [29/May/2026 12:34:55] "GET / HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\Hasini Reddy\\OneDrive\\Desktop\\kissan\\app.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 998-368-867
+127.0.0.1 - - [29/May/2026 12:35:37] "POST /api/ai HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:36:56] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:38:35] "POST /api/ai HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:39:09] "POST /api/ai HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:41:54] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:41:55] "GET /favicon.ico HTTP/1.1" 404 -
+ * Detected change in 'C:\\Users\\Hasini Reddy\\OneDrive\\Desktop\\kissan\\app.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 998-368-867
+127.0.0.1 - - [29/May/2026 12:43:47] "GET /api/geocode?location=Vijayawada HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:43:56] "GET /api/geocode?location=Vijayawada HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:43:57] "GET /api/weather?lat=16.50745&lon=80.6466 HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:47:40] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:48:23] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:49:06] "POST /api/ai HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:50:10] "POST /api/ai HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:50:52] "GET /api/geocode?location=Guntur HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:51:52] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:51:53] "GET /api/geocode?location=Guntur HTTP/1.1" 200 -
+127.0.0.1 - - [29/May/2026 12:51:55] "GET /api/weather?lat=16.29974&lon=80.45729 HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:52:07] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:52:08] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:52:45] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:52:51] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:52:51] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:53:09] "GET /api/geocode?location=hyderabad HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:53:11] "GET /api/weather?lat=17.38405&lon=78.45636 HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:53:23] "GET /api/geocode?location=kapra HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:53:25] "GET /api/weather?lat=59.005&lon=23.70111 HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:54:14] "GET / HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\Hasini Reddy\\OneDrive\\Desktop\\kissan\\app.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 998-368-867
+127.0.0.1 - - [29/May/2026 12:55:35] "GET /api/weather?location=Guntur HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:55:47] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:55:49] "GET / HTTP/1.1" 200 -
+192.168.29.82 - - [29/May/2026 12:57:11] "POST /api/ai HTTP/1.1" 200 -
